@@ -1,17 +1,10 @@
 import { useState } from "react";
-import type { Todo, FilterMenu } from "../types/TodoItemType";
+import type { Todo } from "../types/Todo";
 
 export function useTodos() {
     // Todo配列宣言と編集ID宣言
     const [todos, setTodos] = useState<Todo[]>([])
     const [editingId, setEditingId] = useState<number | null>(null)
-    const [filter, setFilter] = useState<FilterMenu>('active')
-
-    const filteredTodos = todos.filter((todo) => {
-        if (filter === 'active') return !todo.done
-        if (filter === 'done') return todo.done
-        return true  // 'all'
-    })
 
     // Todo追加処理
     const handleAdd = (text: string) => {
@@ -46,5 +39,5 @@ export function useTodos() {
 
    
 
-    return { todos, filteredTodos, filter, setFilter, editingId, handleAdd, handleToggle, handleDelete, handleEdit, handleSave }
+    return { todos, editingId, handleAdd, handleToggle, handleDelete, handleEdit, handleSave }
 }

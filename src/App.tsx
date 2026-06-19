@@ -1,10 +1,7 @@
-import TodoForm from './components/TodoForm'
-import TodoItem from './components/TodoItem'
-import { useTodos } from './hooks/useTodos'
-import Header from './layouts/Header'
-import "./App.css"
-import "./styles/main.css"
-import Footer from './layouts/Footer'
+import { useTodos } from "./hooks/useTodos";
+import "./App.css";
+import TodoForm from "./components/TodoForm";
+import TodoList from "./components/TodoList";
 
 function App() {
   const {
@@ -14,28 +11,22 @@ function App() {
     handleToggle,
     handleDelete,
     handleEdit,
-    handleSave
-  } = useTodos()
+    handleSave,
+  } = useTodos();
 
   return (
     <>
-    <Header />
       <TodoForm onAdd={handleAdd} />
-      <div className='container'>
-      {todos.map((todo) => (
-        <TodoItem
-          todo={todo}
-          isEditing={editingId === todo.id}
-          onToggle={handleToggle}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-          onSave={handleSave}
-        />
-      ))}
-      </div>
-       <Footer />
+      <TodoList
+        todos={todos}
+        editingId={editingId}
+        onToggle={handleToggle}
+        onDelete={handleDelete}
+        onEdit={handleEdit}
+        onSave={handleSave}
+      />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
